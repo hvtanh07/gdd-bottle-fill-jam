@@ -864,7 +864,7 @@ function view(l){
 
   B['main-game-mechanics']=
     ent(nm('Jam tube','Ống jam'),ul([
-      t(`Tall tube on the machine at the top of the screen, holding a column of jam in layers. Early levels have 1 tube; the 2nd tube is introduced soon after. Tubes per level: ${tbd}.`,`Ống cao gắn trên máy ở phía trên màn hình, chứa cột jam xếp thành lớp. Các màn đầu có 1 ống; ống thứ 2 được giới thiệu ngay sau đó. Số ống mỗi màn: ${tbd}.`),
+      t(`Tall tube on the machine at the top of the screen, holding a column of jam in layers. Early levels have 1 tube; the 2nd tube is introduced soon after. A level has at most 4 tubes.`,`Ống cao gắn trên máy ở phía trên màn hình, chứa cột jam xếp thành lớp. Các màn đầu có 1 ống; ống thứ 2 được giới thiệu ngay sau đó. Mỗi màn có tối đa 4 ống.`),
       t(`Jam comes in sets of 4 portions of one color. The order of the sets is set per level.`,`Jam xếp thành từng bộ 4 phần cùng màu. Thứ tự các bộ đặt theo từng màn.`),
       t(`Only the bottom set, at the nozzle, can pour.`,`Chỉ bộ ở đáy, sát vòi, mới rót được.`),
       t(`When a set has poured, the whole column drops by one set. The next set is now at the bottom.`,`Khi một bộ rót xong, cả cột jam tụt xuống một bộ. Bộ kế tiếp thành bộ ở đáy.`),
@@ -1506,6 +1506,10 @@ function view(l){
   /* Add one day() block per day, newest first, with one ent per area changed */
   const day=(title,body)=>`<div class="sub"><h3><span>${title}</span></h3>${body}</div>`;
   B['change-note']=`<p class="sec-intro">${t('Changes made to this GDD, newest day first.','Các thay đổi của tài liệu này, ngày mới nhất ở trên cùng.')}</p>`+
+    day(t('2 December 2026','02/12/2026'),
+      ent(nm('Jam tube','Ống jam'),ul([
+        t(`A level has at most 4 jam tubes. Updated in 1.2 (jam tube).`,`Mỗi màn có tối đa 4 ống jam. Cập nhật ở mục 1.2 (ống jam).`)
+      ])))+
     day(t('26 November 2026','26/11/2026'),
       ent(nm('Waiting tray','Khay chờ'),ul([
         t(`Levels 1–10 start with 1 tray slot. From level 11, each level starts with 1 to 3 slots, set in the level config. Levels with more slots get bigger, deeper boards.`,`Màn 1–10 bắt đầu với 1 ô khay chờ. Từ màn 11, mỗi màn bắt đầu với 1 đến 3 ô, đặt trong level config. Màn có nhiều ô hơn sẽ có bàn lớn và sâu hơn.`)
